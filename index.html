@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOLTYN TEAM — Minecraft Hamjamiyati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1b2415;
+    --bg-deep: #11160d;
+    --panel: #2f3a22;
+    --panel-light: #3c4a2a;
+    --grass: #6aa84f;
+    --grass-dark: #4f7e3a;
+    --dirt: #7a4a26;
+    --dirt-dark: #5c3719;
+    --stone: #8d8d8d;
+    --stone-dark: #5e5e5e;
+    --gold: #ffd966;
+    --diamond: #5ce1e6;
+    --cream: #f2e9d8;
+    --text: #eef0e3;
+    --text-dim: #c2c9b4;
+    --border-dark: #14180e;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height:1.6;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0 2px, transparent 2px 40px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0 2px, transparent 2px 40px);
+  }
+
+  .pixel{ font-family:'Press Start 2P', monospace; }
+
+  img, svg{ image-rendering: pixelated; }
+
+  a{ color: inherit; text-decoration:none; }
+
+  /* ---------- Reusable block button ---------- */
+  .block-btn{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.75rem;
+    color: var(--text);
+    background: var(--panel-light);
+    border: 4px solid var(--border-dark);
+    box-shadow:
+      inset -4px -4px 0 0 rgba(0,0,0,0.35),
+      inset 4px 4px 0 0 rgba(255,255,255,0.08);
+    padding: 14px 22px;
+    cursor:pointer;
+    display:inline-block;
+    transition: transform 0.08s ease;
+    letter-spacing:0.5px;
+  }
+  .block-btn:hover{ transform: translateY(-2px); }
+  .block-btn:active{ transform: translateY(1px); }
+  .block-btn.primary{
+    background: var(--grass);
+    color: #142008;
+    box-shadow:
+      inset -4px -4px 0 0 rgba(0,0,0,0.25),
+      inset 4px 4px 0 0 rgba(255,255,255,0.35);
+  }
+  .block-btn.gold{
+    background: var(--gold);
+    color: #3a2c00;
+    box-shadow:
+      inset -4px -4px 0 0 rgba(0,0,0,0.25),
+      inset 4px 4px 0 0 rgba(255,255,255,0.45);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background: var(--bg-deep);
+    border-bottom:4px solid var(--border-dark);
+  }
+  .nav-wrap{
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    flex-wrap:wrap; gap:12px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Press Start 2P', monospace;
+    font-size:1.1rem;
+    color: var(--gold);
+  }
+  .logo-block{
+    width:32px; height:32px;
+    background: var(--grass);
+    border:3px solid var(--border-dark);
+    box-shadow: inset -3px -3px 0 0 var(--grass-dark), inset 3px 3px 0 0 #9ed480;
+  }
+  nav ul{
+    display:flex; gap:6px; list-style:none; flex-wrap:wrap;
+  }
+  nav a{
+    font-size:0.78rem;
+    padding:10px 12px;
+    border:2px solid transparent;
+    transition: all 0.12s;
+    text-transform:uppercase;
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+  nav a:hover{
+    background: var(--panel-light);
+    border-color: var(--border-dark);
+    color: var(--gold);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1200px; margin:0 auto;
+    padding: 70px 24px 60px;
+    text-align:center;
+  }
+  .hero-title{
+    font-size: clamp(2rem, 6vw, 4.2rem);
+    color: var(--cream);
+    text-shadow:
+      4px 4px 0 var(--grass-dark),
+      8px 8px 0 rgba(0,0,0,0.4);
+    line-height:1.3;
+    margin-bottom:18px;
+  }
+  .hero-title span{ color: var(--gold); }
+  .hero-sub{
+    font-size:1.05rem;
+    color: var(--text-dim);
+    max-width:560px;
+    margin: 0 auto 36px;
+  }
+  .ip-box{
+    display:inline-flex; align-items:center; gap:14px;
+    background: var(--bg-deep);
+    border:4px solid var(--border-dark);
+    padding: 14px 22px;
+    margin-bottom:32px;
+    box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.4), inset 4px 4px 0 0 rgba(255,255,255,0.05);
+  }
+  .ip-box .ip-label{ font-size:0.7rem; color: var(--text-dim); font-family:'Press Start 2P',monospace; }
+  .ip-box .ip-value{ font-size:1.15rem; color: var(--diamond); font-weight:700; letter-spacing:1px; }
+  .ip-box button{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.68rem;
+    background: var(--diamond);
+    color:#0a2e2f;
+    border:3px solid var(--border-dark);
+    padding:10px 14px;
+    cursor:pointer;
+    box-shadow: inset -3px -3px 0 0 rgba(0,0,0,0.25), inset 3px 3px 0 0 rgba(255,255,255,0.5);
+  }
+  .hero-ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- Section base ---------- */
+  section{ max-width:1200px; margin:0 auto; padding: 70px 24px; }
+  .section-head{ text-align:center; margin-bottom:48px; }
+  .section-eyebrow{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.65rem;
+    color: var(--grass);
+    margin-bottom:12px;
+    letter-spacing:2px;
+  }
+  .section-title{
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    color: var(--cream);
+    text-shadow: 3px 3px 0 var(--border-dark);
+  }
+  .section-desc{
+    color: var(--text-dim);
+    max-width:600px;
+    margin: 14px auto 0;
+    font-size:0.95rem;
+  }
+
+  /* ---------- Crafting nav (signature) ---------- */
+  .craft-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:28px;
+  }
+  .craft-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 76px);
+    grid-template-rows: repeat(3, 76px);
+    gap:8px;
+    background: var(--panel);
+    border: 6px solid var(--border-dark);
+    padding:14px;
+    box-shadow: inset -6px -6px 0 0 rgba(0,0,0,0.35), inset 6px 6px 0 0 rgba(255,255,255,0.07);
+  }
+  .craft-slot{
+    background: var(--bg-deep);
+    border:3px solid var(--border-dark);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.9rem;
+    cursor:pointer;
+    position:relative;
+    transition: background 0.12s, transform 0.08s;
+    box-shadow: inset -3px -3px 0 0 rgba(0,0,0,0.4), inset 3px 3px 0 0 rgba(255,255,255,0.04);
+  }
+  .craft-slot:hover{ background: var(--panel-light); transform: scale(1.06); z-index:2; }
+  .craft-slot[data-empty="true"]{ cursor:default; }
+  .craft-slot[data-empty="true"]:hover{ background: var(--bg-deep); transform:none; }
+  .craft-slot .label{
+    position:absolute; bottom:-26px; left:50%; transform:translateX(-50%);
+    font-family:'Press Start 2P', monospace;
+    font-size:0.55rem;
+    color: var(--text-dim);
+    white-space:nowrap;
+    opacity:0; transition:opacity 0.15s;
+  }
+  .craft-slot:hover .label{ opacity:1; color: var(--gold); }
+  .craft-arrow{ font-size:2.2rem; color: var(--gold); }
+  .craft-result{
+    width:84px; height:84px;
+    background: var(--gold);
+    border:4px solid var(--border-dark);
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.2rem;
+    box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.3), inset 4px 4px 0 0 rgba(255,255,255,0.45);
+  }
+  .craft-caption{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.7rem;
+    color: var(--text-dim);
+    text-align:center;
+  }
+
+  /* ---------- Team grid (inventory slots) ---------- */
+  .team-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap:18px;
+  }
+  .member-card{
+    background: var(--panel);
+    border:4px solid var(--border-dark);
+    padding:18px;
+    text-align:center;
+    box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.3), inset 4px 4px 0 0 rgba(255,255,255,0.05);
+    transition: transform 0.12s;
+  }
+  .member-card:hover{ transform: translateY(-4px); border-color: var(--grass); }
+  .avatar{
+    width:64px; height:64px; margin:0 auto 14px;
+    background: var(--bg-deep);
+    border:3px solid var(--border-dark);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem;
+  }
+  .member-name{ font-weight:700; font-size:1rem; margin-bottom:6px; color: var(--cream); }
+  .member-role{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.6rem;
+    padding:6px 10px;
+    display:inline-block;
+    border:2px solid var(--border-dark);
+  }
+  .role-owner{ background: var(--gold); color:#3a2c00; }
+  .role-admin{ background: var(--diamond); color:#0a2e2f; }
+  .role-mod{ background: var(--grass); color:#142008; }
+  .role-builder{ background: var(--dirt); color: var(--cream); }
+
+  /* ---------- Shop ---------- */
+  .shop-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap:20px;
+  }
+  .shop-card{
+    background: var(--panel);
+    border:4px solid var(--border-dark);
+    padding:24px;
+    box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.3), inset 4px 4px 0 0 rgba(255,255,255,0.05);
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .shop-card.featured{ border-color: var(--gold); position:relative; }
+  .shop-card.featured::before{
+    content:"ENG MASHHUR";
+    position:absolute; top:-12px; right:14px;
+    background: var(--gold); color:#3a2c00;
+    font-family:'Press Start 2P', monospace;
+    font-size:0.55rem;
+    padding:5px 8px;
+    border:2px solid var(--border-dark);
+  }
+  .shop-icon{ font-size:2.2rem; }
+  .shop-name{ font-size:1.15rem; font-weight:800; color: var(--cream); }
+  .shop-desc{ font-size:0.85rem; color: var(--text-dim); flex-grow:1; }
+  .shop-price{
+    font-family:'Press Start 2P', monospace;
+    font-size:1rem;
+    color: var(--gold);
+  }
+  .shop-list{ list-style:none; font-size:0.82rem; color: var(--text-dim); display:flex; flex-direction:column; gap:4px; }
+  .shop-list li::before{ content:"▸ "; color: var(--grass); }
+
+  /* ---------- News / Forum ---------- */
+  .news-grid{ display:flex; flex-direction:column; gap:16px; }
+  .news-item{
+    background: var(--panel);
+    border:4px solid var(--border-dark);
+    padding:20px 24px;
+    display:flex; gap:18px; align-items:flex-start;
+    box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.3), inset 4px 4px 0 0 rgba(255,255,255,0.05);
+  }
+  .news-tag{
+    font-family:'Press Start 2P', monospace;
+    font-size:0.6rem;
+    background: var(--grass);
+    color:#142008;
+    padding:6px 10px;
+    border:2px solid var(--border-dark);
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .news-tag.event{ background: var(--diamond); color:#0a2e2f; }
+  .news-tag.update{ background: var(--gold); color:#3a2c00; }
+  .news-body h3{ color: var(--cream); margin-bottom:6px; font-size:1.05rem; }
+  .news-body p{ color: var(--text-dim); font-size:0.88rem; }
+  .news-date{ font-size:0.75rem; color: var(--stone); margin-top:8px; display:block; }
+
+  /* ---------- Rules board ---------- */
+  .rules-board{
+    background: var(--dirt);
+    border:6px solid var(--border-dark);
+    padding:36px;
+    box-shadow: inset -6px -6px 0 0 rgba(0,0,0,0.3), inset 6px 6px 0 0 rgba(255,255,255,0.08);
+  }
+  .rules-board ol{ list-style:none; counter-reset: rule; display:flex; flex-direction:column; gap:16px; }
+  .rules-board li{
+    counter-increment: rule;
+    background: rgba(0,0,0,0.2);
+    padding:14px 18px;
+    display:flex; gap:14px; align-items:flex-start;
+    border-left:4px solid var(--gold);
+  }
+  .rules-board li::before{
+    content: counter(rule);
+    font-family:'Press Start 2P', monospace;
+    font-size:0.9rem;
+    color: var(--gold);
+    flex-shrink:0;
+  }
+  .rules-board li span{ color: var(--cream); font-size:0.92rem; }
+
+  /* ---------- Discord / CTA ---------- */
+  .discord-banner{
+    background: var(--panel-light);
+    border:4px solid var(--border-dark);
+    text-align:center;
+    padding:48px 24px;
+    box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.3), inset 4px 4px 0 0 rgba(255,255,255,0.06);
+  }
+  .discord-banner h2{ color: var(--cream); margin-bottom:10px; font-size:1.6rem; }
+  .discord-banner p{ color: var(--text-dim); margin-bottom:24px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--bg-deep);
+    border-top:4px solid var(--border-dark);
+    padding:36px 24px;
+    text-align:center;
+    color: var(--text-dim);
+    font-size:0.85rem;
+  }
+  footer .pixel{ color: var(--gold); display:block; margin-bottom:8px; font-size:0.85rem; }
+  .footer-links{ display:flex; gap:18px; justify-content:center; margin:14px 0; flex-wrap:wrap; }
+  .footer-links a:hover{ color: var(--gold); }
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120%);
+    background: var(--grass); color:#142008;
+    font-family:'Press Start 2P', monospace;
+    font-size:0.7rem;
+    padding:14px 22px;
+    border:3px solid var(--border-dark);
+    transition: transform 0.25s ease;
+    z-index:200;
+  }
+  .toast.show{ transform: translateX(-50%) translateY(0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px){
+    nav ul{ justify-content:center; width:100%; }
+    .craft-grid{ grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 60px); }
+    .craft-result{ width:66px; height:66px; font-size:1.7rem; }
+    .craft-arrow{ font-size:1.6rem; }
+    section{ padding:50px 16px; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible, .craft-slot:focus-visible{
+    outline:3px solid var(--diamond);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><div class="logo-block"></div> FOLTYN TEAM</div>
+    <nav>
+      <ul>
+        <li><a href="#jamoa">Jamoa</a></li>
+        <li><a href="#dokon">Do'kon</a></li>
+        <li><a href="#yangiliklar">Yangiliklar</a></li>
+        <li><a href="#qoidalar">Qoidalar</a></li>
+        <li><a href="#qoshilish">Qo'shilish</a></li>
+        <li><a href="#aloqa">Aloqa</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 class="hero-title pixel">FOLTYN <span>TEAM</span></h1>
+  <p class="hero-sub">O'zbek Minecraft hamjamiyati — server, jamoa, do'kon va doimiy yangiliklar barchasi bir joyda. Qo'shilish uchun menga murojaat qiling!</p>
+
+  <div class="ip-box">
+    <div>
+      <div class="ip-label">SERVER IP</div>
+      <div class="ip-value" id="ipText">play.foltynteam.uz</div>
+    </div>
+    <button onclick="copyIP()">NUSXALASH</button>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#dokon" class="block-btn primary">DO'KONGA O'TISH</a>
+    <a href="https://t.me/foltynteam" target="_blank" class="block-btn gold">📱 TELEGRAM</a>
+  </div>
+</section>
+
+<section id="boshlash">
+  <div class="section-head">
+    <div class="section-eyebrow pixel">CRAFTING TABLE</div>
+    <h2 class="section-title pixel">Qayerdan boshlaysiz?</h2>
+    <p class="section-desc">Kerakli bo'limga o'tish uchun quyidagi katakchalardan birini bosing.</p>
+  </div>
+  <div class="craft-wrap">
+    <div class="craft-grid">
+      <a class="craft-slot" href="#jamoa" tabindex="0">👥<span class="label">JAMOA</span></a>
+      <a class="craft-slot" href="#dokon" tabindex="0">💰<span class="label">DO'KON</span></a>
+      <a class="craft-slot" href="#yangiliklar" tabindex="0">📰<span class="label">YANGILIK</span></a>
+      <a class="craft-slot" href="#qoidalar" tabindex="0">📜<span class="label">QOIDALAR</span></a>
+      <div class="craft-slot" data-empty="true">⛏️</div>
+      <a class="craft-slot" href="#aloqa" tabindex="0">💬<span class="label">ALOQA</span></a>
+      <div class="craft-slot" data-empty="true">🟫</div>
+      <div class="craft-slot" data-empty="true">🟩</div>
+      <div class="craft-slot" data-empty="true">⬜</div>
+    </div>
+    <div class="craft-arrow">➜</div>
+    <div class="craft-result">🏆</div>
+    <div class="craft-caption pixel">QO'SHILISH = FOLTYN TEAM A'ZOSI</div>
+  </div>
+</section>
+
+<section id="jamoa">
+  <div class="section-head">
+    <div class="section-eyebrow pixel">JAMOA</div>
+    <h2 class="section-title pixel">DZ Team a'zolari</h2>
+    <p class="section-desc">Serverni boshqaradigan va hamjamiyatga g'amxorlik qiluvchi Foltyn Team bilan tanishing.</p>
+  </div>
+  <div class="team-grid">
+    <div class="member-card">
+      <div class="avatar">👑</div>
+      <div class="member-name">felox</div>
+      <span class="member-role role-owner">OWNER</span>
+    </div>
+    <div class="member-card">
+      <div class="avatar">🛡️</div>
+      <div class="member-name">Sardor</div>
+      <span class="member-role role-admin">ADMIN</span>
+    </div>
+    <div class="member-card">
+      <div class="avatar">⚔️</div>
+      <div class="member-name">Kamron</div>
+      <span class="member-role role-admin">ADMIN</span>
+    </div>
+    <div class="member-card">
+      <div class="avatar">🔨</div>
+      <div class="member-name">Akamurod</div>
+      <span class="member-role role-builder">BUILDER</span>
+    </div>
+  </div>
+</section>
+
+<section id="dokon">
+  <div class="section-head">
+    <div class="section-eyebrow pixel">DO'KON</div>
+    <h2 class="section-title pixel">Serverga yordam ber</h2>
+    <p class="section-desc">Sotib olingan rang va kitlar serverni rivojlantirishga ketadi. O'yin balansiga ta'sir qilmaydi.</p>
+  </div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-icon">🟢</div>
+      <div class="shop-name">VIP</div>
+      <div class="shop-desc">Boshlang'ich imkoniyatlar to'plami.</div>
+      <ul class="shop-list">
+        <li>/kit vip har kuni</li>
+        <li>2 ta uy joylash</li>
+        <li>Maxsus chat rangi</li>
+      </ul>
+      <div class="shop-price">15 000 so'm</div>
+      <button class="block-btn primary">SOTIB OLISH</button>
+    </div>
+    <div class="shop-card featured">
+      <div class="shop-icon">🔷</div>
+      <div class="shop-name">VIP+</div>
+      <div class="shop-desc">Eng ko'p sotiladigan, faol o'yinchilar uchun.</div>
+      <ul class="shop-list">
+        <li>/kit vipplus har kuni</li>
+        <li>5 ta uy joylash</li>
+        <li>/fly buyrug'i</li>
+        <li>Maxsus prefiks</li>
+      </ul>
+      <div class="shop-price">35 000 so'm</div>
+      <button class="block-btn gold">SOTIB OLISH</button>
+    </div>
+    <div class="shop-card">
+      <div class="shop-icon">💎</div>
+      <div class="shop-name">MVP</div>
+      <div class="shop-desc">Maksimal imkoniyatlar va eksklyuziv belgi.</div>
+      <ul class="shop-list">
+        <li>/kit mvp har kuni</li>
+        <li>10 ta uy joylash</li>
+        <li>Particle effektlar</li>
+        <li>Discord maxsus rol</li>
+      </ul>
+      <div class="shop-price">60 000 so'm</div>
+      <button class="block-btn primary">SOTIB OLISH</button>
+    </div>
+  </div>
+</section>
+
+<section id="yangiliklar">
+  <div class="section-head">
+    <div class="section-eyebrow pixel">YANGILIKLAR</div>
+    <h2 class="section-title pixel">So'nggi e'lonlar</h2>
+    <p class="section-desc">Serverdagi yangi voqealar, yangilanishlar va tadbirlar haqida xabardor bo'l.</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-item">
+      <span class="news-tag update">YANGILANISH</span>
+      <div class="news-body">
+        <h3>1.21 versiyaga o'tildi</h3>
+        <p>Server endi yangi bloklar, mobs va craft retseptlarini qo'llab-quvvatlaydi. Eski qurilmalar saqlanib qoldi.</p>
+        <span class="news-date">12-iyun, 2026</span>
+      </div>
+    </div>
+    <div class="news-item">
+      <span class="news-tag event">TADBIR</span>
+      <div class="news-body">
+        <h3>Qurilish chempionati — finalga 3 kun qoldi</h3>
+        <p>Eng yaxshi 3 bino g'olibi VIP+ darajasi va sandiq sovrinlarini qo'lga kiritadi. Ariza berish ochiq.</p>
+        <span class="news-date">9-iyun, 2026</span>
+      </div>
+    </div>
+    <div class="news-item">
+      <span class="news-tag">E'LON</span>
+      <div class="news-body">
+        <h3>Yangi moderatorlar tanlovi boshlandi</h3>
+        <p>Faol va odobli o'yinchilar Discord orqali ariza topshirishi mumkin. Yakuniy natija jamoa tomonidan e'lon qilinadi.</p>
+        <span class="news-date">3-iyun, 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qoidalar">
+  <div class="section-head">
+    <div class="section-eyebrow pixel">QOIDALAR</div>
+    <h2 class="section-title pixel">Server qoidalari</h2>
+    <p class="section-desc">Hamma uchun qulay muhit yaratish maqsadida quyidagi qoidalarga rioya qiling.</p>
+  </div>
+  <div class="rules-board">
+    <ol>
+      <li><span>Sokingan (hack, cheat, exploit) ishlatgan o'yinchi darhol <strong>BAN</strong> qilinadi — hech qanday ogohlantirish yo'q.</span></li>
+      <li><span>Teamga qo'shilish uchun faqat <strong>menga (owner)</strong> murojaat qiling — o'zingizcha qo'shila olmaysiz.</span></li>
+      <li><span>Boshqa o'yinchilarga hurmat bilan munosabatda bo'ling — haqorat va kamsitish taqiqlanadi.</span></li>
+      <li><span>Griefing, o'g'irlik va ruxsatsiz bino buzish qattiq jazolanadi.</span></li>
+      <li><span>Reklama va spam xabarlar chatdan o'chiriladi, takrorlansa mute qo'yiladi.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="aloqa">
+  <div class="discord-banner">
+    <h2 class="pixel" style="font-size:1.3rem;">Bizni kuzatib boring!</h2>
+    <p>Telegram kanalimizga qo'shiling va YouTube kanalimizni obuna qiling — yangiliklar, videolar va e'lonlar shu yerda.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+      <a href="https://t.me/foltynteam" target="_blank" class="block-btn primary">📱 TELEGRAM KANAL</a>
+      <a href="https://www.youtube.com/@felox23" target="_blank" class="block-btn gold">▶️ YOUTUBE KANAL</a>
+    </div>
+  </div>
+</section>
+
+<section id="qoshilish">
+  <div class="section-head">
+    <div class="section-eyebrow pixel">TEAMGA QO'SHILISH</div>
+    <h2 class="section-title pixel">Ariza topshir</h2>
+    <p class="section-desc">Quyidagi formani to'ldiring, felox ko'rib chiqadi va sizga javob beradi.</p>
+  </div>
+  <div style="max-width:560px; margin:0 auto;">
+    <div style="background:var(--panel); border:4px solid var(--border-dark); padding:32px; box-shadow: inset -4px -4px 0 0 rgba(0,0,0,0.3), inset 4px 4px 0 0 rgba(255,255,255,0.05);">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div>
+          <label style="font-family:'Press Start 2P',monospace; font-size:0.65rem; color:var(--grass); display:block; margin-bottom:10px;">ISMINGIZ</label>
+          <input id="f-ism" type="text" placeholder="Minecraft nickname..." style="width:100%; background:var(--bg-deep); border:3px solid var(--border-dark); color:var(--text); padding:12px 14px; font-size:0.95rem; font-family:'Inter',sans-serif; outline:none;">
+        </div>
+        <div>
+          <label style="font-family:'Press Start 2P',monospace; font-size:0.65rem; color:var(--grass); display:block; margin-bottom:10px;">YOSHINGIZ</label>
+          <input id="f-yosh" type="number" placeholder="Masalan: 15" style="width:100%; background:var(--bg-deep); border:3px solid var(--border-dark); color:var(--text); padding:12px 14px; font-size:0.95rem; font-family:'Inter',sans-serif; outline:none;">
+        </div>
+        <div>
+          <label style="font-family:'Press Start 2P',monospace; font-size:0.65rem; color:var(--grass); display:block; margin-bottom:10px;">MINECRAFT TAJRIBASI</label>
+          <select id="f-tajriba" style="width:100%; background:var(--bg-deep); border:3px solid var(--border-dark); color:var(--text); padding:12px 14px; font-size:0.95rem; font-family:'Inter',sans-serif; outline:none;">
+            <option value="">— Tanlang —</option>
+            <option>Yangi boshlovchi (0-1 yil)</option>
+            <option>O'rta daraja (1-3 yil)</option>
+            <option>Tajribali (3+ yil)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-family:'Press Start 2P',monospace; font-size:0.65rem; color:var(--grass); display:block; margin-bottom:10px;">O'ZINGIZ HAQINGIZDA</label>
+          <textarea id="f-haqida" placeholder="Nima qila olasiz? Qaysi rol bo'lishni xohlaysiz?..." rows="4" style="width:100%; background:var(--bg-deep); border:3px solid var(--border-dark); color:var(--text); padding:12px 14px; font-size:0.95rem; font-family:'Inter',sans-serif; outline:none; resize:vertical;"></textarea>
+        </div>
+        <button class="block-btn primary" onclick="arizaYuborish()" style="width:100%; text-align:center;">ARIZA YUBORISH</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="ariza-toast">✅ Ariza qabul qilindi! felox tez orada javob beradi.</div>
+
+<script>
+function arizaYuborish(){
+  const ism = document.getElementById('f-ism').value.trim();
+  const yosh = document.getElementById('f-yosh').value.trim();
+  const tajriba = document.getElementById('f-tajriba').value;
+  const haqida = document.getElementById('f-haqida').value.trim();
+  if(!ism || !yosh || !tajriba || !haqida){
+    alert('Iltimos, barcha maydonlarni to\'ldiring!');
+    return;
+  }
+  const msg = `📋 Yangi ariza!\n\n👤 Ism: ${ism}\n🎂 Yosh: ${yosh}\n⚔️ Tajriba: ${tajriba}\n📝 Haqida: ${haqida}`;
+  const url = `https://t.me/Zafarovagulasal1382?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+  document.getElementById('f-ism').value='';
+  document.getElementById('f-yosh').value='';
+  document.getElementById('f-tajriba').value='';
+  document.getElementById('f-haqida').value='';
+  const toast = document.getElementById('ariza-toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 3000);
+}
+</script>
+
+<footer>
+  <span class="pixel">FOLTYN TEAM</span>
+  <p>O'zbek Minecraft hamjamiyati — 2026 yildan beri birga.</p>
+  <div class="footer-links">
+    <a href="#jamoa">Jamoa</a>
+    <a href="#dokon">Do'kon</a>
+    <a href="#qoidalar">Qoidalar</a>
+    <a href="https://t.me/foltynteam" target="_blank">Telegram</a>
+    <a href="https://www.youtube.com/@felox23" target="_blank">YouTube</a>
+  </div>
+  <p>&copy; 2026 Foltyn Team. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<div class="toast" id="toast">IP nusxalandi!</div>
+
+<script>
+function copyIP(){
+  const text = document.getElementById('ipText').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  });
+}
+</script>
+
+</body>
+</html>
